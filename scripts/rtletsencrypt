@@ -2,7 +2,7 @@
 
 #########################################################################################
 #
-#  Copyright (c) 2015 arakasi72 (https://github.com/arakasi72)
+#  Copyright (c) 2015 arakasi72 (https://github.com/arakasi72), 2026 metaldragon651
 #
 #  --> Licensed under the MIT license: http://www.opensource.org/licenses/mit-license.php
 #
@@ -52,18 +52,18 @@ echo "IP: $serverip"
 echo "DN: $serverdn"
 
 if [ -z $serverdn ]; then
-  echo "Unable to determine domain name cannot setup Lets Encypt"
+  echo "Unable to determine domain name; cannot set up Let's Encrypt"
   exit 1
 fi
 
 # Remove apt version of Certbot if installed
 if [ $(dpkg-query -W -f='${Status}' "certbot" 2>/dev/null | grep -c "ok installed") = 1 ]; then
   echo "Removing apt version of Certbot"
-  aptitude -q=5 -y remove certbot python*-certbot-nginx >> $logfile 2>&1
+  apt-get -y remove certbot python*-certbot-nginx >> $logfile 2>&1
 fi
 
 # Install Snapd service
-aptitude -q=5 -y install snapd >> $logfile 2>&1
+apt-get -y install snapd >> $logfile 2>&1
 # Install the core snap in order to get the latest snapd for Debian
 if [ $osname = "Debian" ]; then snap install core >> $logfile 2>&1; snap refresh core; fi
 
@@ -98,6 +98,9 @@ if [ $headless = 0 ]; then
 fi
 
 if [ -d "/etc/letsencrypt/live/$serverdn" ]; then
+  if [ ! -f "/etc/cron.d/certbot-renew" ]; then
+    echo "0 3 * * * root /usr/bin/certbot renew --quiet --post-hook 'systemctl reload nginx'" > /etc/cron.d/certbot-renew
+  fi
   echo "Replacing certificates in nginx and vsftpd"
   
   sed -i "/^\(\s\|#\)*server_name/ c\        server_name $serverdn;" /etc/nginx/sites-available/default

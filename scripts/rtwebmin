@@ -2,7 +2,7 @@
 
 ######################################################################
 #
-#  Copyright (c) 2015 arakasi72 (https://github.com/arakasi72)
+#  Copyright (c) 2015 arakasi72 (https://github.com/arakasi72), 2026 metaldragon651
 #
 #  --> Licensed under the MIT license: http://www.opensource.org/licenses/mit-license.php
 #
@@ -18,10 +18,9 @@ fi
 
 if [ $(dpkg-query -W -f='${Status}' webmin 2>/dev/null | grep -c "ok installed") -eq 0 ]; then
   echo "Installing Webmin"
-  echo "deb http://download.webmin.com/download/repository sarge contrib" > /etc/apt/sources.list.d/webmin.list
-  wget -qO - http://www.webmin.com/jcameron-key.asc | apt-key add -
-  aptitude -q=5 update
-  aptitude -q=5 -y install webmin
+  wget -qO - https://raw.githubusercontent.com/webmin/webmin/master/webmin-setup-repo.sh | sh
+  apt-get update
+  apt-get -y install webmin
 else
   echo 'Webmin is already installed'
 fi

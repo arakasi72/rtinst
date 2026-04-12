@@ -8,17 +8,17 @@ Ubuntu and Debian Seedbox Installation
 
 Download and run setup (if logged in directly as root, do not need to use sudo)
 
-	sudo bash -c "$(wget --no-check-certificate -qO - https://raw.githubusercontent.com/arakasi72/rtinst/master/rtsetup)"
+	sudo bash -c "$(wget --no-check-certificate -qO - https://raw.githubusercontent.com/metaldragon651/rtinst2026/master/rtsetup)"
 
-and then to run the main script, ([check the options you can use](https://github.com/arakasi72/rtinst/wiki/Guide#21-main-script-options)):
+and then to run the main script, ([check the options you can use](https://github.com/metaldragon651/rtinst2026/wiki/Guide#21-main-script-options)):
 
 	sudo rtinst
 
 It takes about 10 minutes to run, depending on your server setup. After you have run the script and everything is working, I suggest a reboot, the script does not automate this reboot, you need to do it manually using the reboot command.
 
-[A detailed installation guide](https://github.com/arakasi72/rtinst/wiki/Installing-rtinst)
+[A detailed installation guide](https://github.com/metaldragon651/rtinst2026/wiki/Installing-rtinst)
 
-[A detailed user guide](https://github.com/arakasi72/rtinst/wiki/Guide)
+[A detailed user guide](https://github.com/metaldragon651/rtinst2026/wiki/Guide)
 
 **IMPORTANT: NOTE THE NEW SSH PORT AND MAKE SURE YOU CAN SSH INTO YOUR SERVER BEFORE CLOSING THE EXISTING SESSION**
 
@@ -30,8 +30,13 @@ Current release has been tested with clean installs of:
 	Ubuntu 18
 	Ubuntu 19
 	Ubuntu 20
+	Ubuntu 22
+	Ubuntu 23
+	Ubuntu 24
 	Debian 9 "Stretch"
 	Debian 10 "Buster"
+	Debian 11 "Bullseye"
+	Debian 12 "Bookworm"
 
 Services that will be installed and configured are
 
@@ -43,11 +48,11 @@ Services that will be installed and configured are
 	6. webmin (optional see section 3.7 in main guide)
 
 
-[rtinst installation guide](https://github.com/arakasi72/rtinst/wiki/Installing-rtinst)
+[rtinst installation guide](https://github.com/metaldragon651/rtinst2026/wiki/Installing-rtinst)
 
-[Additional information on all the features](https://github.com/arakasi72/rtinst/wiki/Guide)
+[Additional information on all the features](https://github.com/metaldragon651/rtinst2026/wiki/Guide)
 
-To see latest updates to the script go to [Change Log](https://github.com/arakasi72/rtinst/wiki/Change-Log)
+To see latest updates to the script go to [Change Log](https://github.com/metaldragon651/rtinst2026/wiki/Change-Log)
 
 -------------------------------------------------------------------------
 

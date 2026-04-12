@@ -2,7 +2,7 @@
 
 ######################################################################
 #
-#  Copyright (c) 2015 arakasi72 (https://github.com/arakasi72)
+#  Copyright (c) 2015 arakasi72 (https://github.com/arakasi72), 2026 metaldragon651
 #
 #  --> Licensed under the MIT license: http://www.opensource.org/licenses/mit-license.php
 #
@@ -45,7 +45,7 @@ fi
 clear
 
 echo "For more information go to:"
-echo "https://github.com/arakasi72/rtinst/blob/master/README.md"
+echo "https://github.com/metaldragon651/rtinst2026/blob/master/README.md"
 echo "Select from the following options:"
 echo "1.) rtsetup - update the rtinst scripts"
 echo "2.) rtadduser - add new user"
@@ -54,7 +54,7 @@ echo "4.) rtdload $rtdaction - $rtdaction https downloads"
 echo "5.) rtupdate - up/down-grade rtorent/libtorrent"
 echo "6.) rutupgrade - upgrade to latest version of RuTorrent"
 echo "7.) rtwebmin - install webmin"
-echo "8.) rtletsencrypt - install Lets Encypt ssl certificate"
+echo "8.) rtletsencrypt - install Let's Encrypt SSL certificate"
 echo "9.) rtsslcert - generate new self signed ssl certificate"
 echo "Enter option or q to quit"
 

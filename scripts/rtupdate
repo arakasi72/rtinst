@@ -2,7 +2,7 @@
 
 ######################################################################
 #
-#  Copyright (c) 2015 arakasi72 (https://github.com/arakasi72)
+#  Copyright (c) 2015 arakasi72 (https://github.com/arakasi72), 2026 metaldragon651
 #
 #  --> Licensed under the MIT license: http://www.opensource.org/licenses/mit-license.php
 #
@@ -40,12 +40,25 @@ xmlrpcloc_alt='https://github.com/mirror/xmlrpc-c/trunk/stable'
 
 rtdevrel=1
 
-libvers='0.13.8'
-rtvers='0.9.8'
+libvers='0.16.6'
+rtvers='0.16.6'
 
 duoversion=''
 passed_rtvers=$1
 [ -z $logfile ] && logfile="/dev/null"
+
+if [ ! -z "$passed_rtvers" ] && [ "$passed_rtvers" != "latest" ]; then
+  rtvers=$passed_rtvers
+  if [ "$rtvers" = "0.9.8" ]; then
+    libvers="0.13.8"
+  elif [ "$rtvers" = "0.9.7" ]; then
+    libvers="0.13.7"
+  elif [ "$rtvers" = "0.9.6" ]; then
+    libvers="0.13.6"
+  else
+    libvers=$rtvers
+  fi
+fi
 
 
 # checks if an application is installed
@@ -146,10 +159,18 @@ echo "Fetching source files"
 #  git clone -q -b feature-bind --single-branch https://github.com/rakshasa/libtorrent.git libtorrent-$libvers
 #  git clone -q -b feature-bind --single-branch https://github.com/rakshasa/rtorrent.git rtorrent-$rtvers
 #else
-  curl -LOJ# https://github.com/rakshasa/rtorrent-archive/raw/master/libtorrent-$libvers.tar.gz
-  tar -xzf libtorrent-$libvers.tar.gz
-  curl -LOJ# https://github.com/rakshasa/rtorrent-archive/raw/master/rtorrent-$rtvers.tar.gz
-  tar -xzf rtorrent-$rtvers.tar.gz
+  curl -fL -o libtorrent-$libvers.tar.gz https://github.com/rakshasa/rtorrent-archive/raw/master/libtorrent-$libvers.tar.gz
+  if [ -s libtorrent-$libvers.tar.gz ]; then
+    tar -xzf libtorrent-$libvers.tar.gz
+  else
+    git clone -q --single-branch --branch v$libvers https://github.com/rakshasa/libtorrent.git libtorrent-$libvers
+  fi
+  curl -fL -o rtorrent-$rtvers.tar.gz https://github.com/rakshasa/rtorrent-archive/raw/master/rtorrent-$rtvers.tar.gz
+  if [ -s rtorrent-$rtvers.tar.gz ]; then
+    tar -xzf rtorrent-$rtvers.tar.gz
+  else
+    git clone -q --single-branch --branch v$rtvers https://github.com/rakshasa/rtorrent.git rtorrent-$rtvers
+  fi
 #fi
 
 if [ $xmlrpc_repo = 0 ]; then

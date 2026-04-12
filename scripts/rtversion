@@ -2,7 +2,7 @@
 
 ######################################################################
 #
-#  Copyright (c) 2015 arakasi72 (https://github.com/arakasi72)
+#  Copyright (c) 2015 arakasi72 (https://github.com/arakasi72), 2026 metaldragon651
 #
 #  --> Licensed under the MIT license: http://www.opensource.org/licenses/mit-license.php
 #
@@ -44,7 +44,7 @@ if [ -z $branch ]; then
   branch=$(git describe --tags --exact-match)
   echo "Current Release: rtinst $branch"
   if [ ${branch:0:1} = v ]; then
-    latest=$(basename "$(git ls-remote --tags https://github.com/arakasi72/rtinst.git | grep -o 'refs/tags/v.*' | sort -V | tail -1)")
+    latest=$(basename "$(git ls-remote --tags https://github.com/metaldragon651/rtinst2026.git | grep -o 'refs/tags/v.*' | sort -V | tail -1)")
     if [ $branch = $latest ]; then
       echo "This is the latest release"
     else
